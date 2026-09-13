@@ -118,3 +118,9 @@
 	gpgSign = false
 [oh-my-zsh]
 	git-commit-alias = 7478f1fd22a18c1b857655c4467ca79ba44e9dfa
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
