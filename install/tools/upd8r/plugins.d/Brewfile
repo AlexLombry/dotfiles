@@ -2,6 +2,7 @@ tap "alielsokary/tap", trusted: { casks: ["caskhub"] }
 tap "basicmachines-co/basic-memory", trusted: true
 tap "go-task/tap"
 tap "hashicorp/tap"
+tap "homebrew/core"
 tap "nikitabobko/tap"
 tap "shivammathur/php"
 # Search tool like grep, but optimized for programmers
@@ -116,6 +117,8 @@ brew "reattach-to-user-namespace"
 brew "ripgrep"
 # Utility that provides fast incremental file transfer
 brew "rsync"
+# CLI proxy to minimize LLM token consumption
+brew "rtk"
 # Powerful, clean, object-oriented scripting language
 brew "ruby", link: false
 # Build tool for Scala projects
@@ -164,11 +167,9 @@ cask "1password"
 cask "1password-cli"
 # Command-line tools for building and debugging Android apps
 cask "android-commandlinetools"
-# Chromium based browser
-cask "arc"
 # Graphical configurator for Dygma Raise keyboards
 cask "bazecor"
-# Desktop password and login vault
+# Open source desktop password manager with encrypted vault and autofilling
 cask "bitwarden"
 # Native GUI for Homebrew casks
 cask "caskhub"
@@ -176,15 +177,21 @@ cask "caskhub"
 cask "claude"
 # Browser for SQLite databases
 cask "db-browser-for-sqlite"
+# Utilities designed to make common development tasks easier
+cask "devtoys"
 # Voice and text chat software
 cask "discord"
 # Collaborative team software
 cask "figma"
 # Web browser
 cask "firefox"
+# Geist Mono patched with Nerd Fonts developer icons
 cask "font-geist-mono-nerd-font"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Monospaced typeface for Latin, Greek and Cyrillic
 cask "font-roboto-mono", args: { appdir: "/Applications" }
+# Source Code Pro with Powerline status line symbols
 cask "font-source-code-pro-for-powerline", args: { appdir: "/Applications" }
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
@@ -192,6 +199,8 @@ cask "ghostty"
 cask "google-chrome"
 # Tools to protect your emails and files
 cask "gpg-suite"
+# Homebrew's official GUI
+cask "homebrew-app"
 # Vector graphics editor
 cask "inkscape"
 # Software for Logitech devices
@@ -202,8 +211,8 @@ cask "protonvpn"
 cask "qwerty-fr"
 # Control your tools with a few keystrokes
 cask "raycast"
-# Collection of apps available by subscription
-cask "setapp"
+# Screenshot measurement and annotation tool
+cask "shottr"
 # Team communication and collaboration software
 cask "slack"
 # Native terminal coding agents command center
@@ -238,7 +247,6 @@ mas "Motion", id: 6746637149
 mas "Numbers", id: 361304891
 mas "Okta Verify", id: 490179405
 mas "Pages", id: 361309726
-mas "Parachute Backup", id: 6748614170
 mas "Parcel", id: 375589283
 mas "Pixelmator Pro", id: 6746662575
 mas "Pixelmator Pro", id: 1289583905
@@ -246,6 +254,7 @@ mas "RocketSim", id: 1504940162
 mas "Swift Playground", id: 1496833156
 mas "TestFlight", id: 899247664
 mas "The Unarchiver", id: 425424353
+mas "Toplify", id: 6782706682
 mas "Xcode", id: 497799835
 go "github.com/mitranim/gow"
 go "github.com/a-h/templ/cmd/templ"
