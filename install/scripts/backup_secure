@@ -23,8 +23,16 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 BACKUP_ROOT="$HOME/backups"
 TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
 WORK_DIR="$BACKUP_ROOT/backup_$TIMESTAMP"
-ARCHIVE="$BACKUP_ROOT/backups_$TIMESTAMP.tar.gz"
-ENCRYPTED_ARCHIVE="$ARCHIVE.gpg"
+ENCRYPTED_ARCHIVE="$BACKUP_ROOT/backups_$TIMESTAMP.tar.gz.gpg"
+PARTIAL_ARCHIVE="$ENCRYPTED_ARCHIVE.partial"
+
+# Read the passphrase first: no point copying secrets if we cannot encrypt them
+PASSPHRASE=$(security find-generic-password -w -s "backup-gpg" -a "$USER")
+: "${PASSPHRASE:?backup-gpg passphrase is empty (run just gpg-pass)}"
+
+# Never leave unencrypted copies or truncated archives behind, even on failure
+trap 'rm -rf "$WORK_DIR" "$PARTIAL_ARCHIVE"' EXIT
+trap 'exit 1' INT TERM HUP
 
 echo "Create $WORK_DIR folder"
 mkdir -p "$WORK_DIR"
@@ -57,6 +65,7 @@ rsync -a --info=progress2 \
   --exclude='raycast/' \
   --exclude='raycast-x/' \
   --exclude='intelephense/' \
+  --exclude='.android/avd/' \
   "$HOME/.config" "$WORK_DIR/"
 
 rsync -a --info=progress2 \
@@ -74,18 +83,12 @@ for libdir in "Keychains"; do
   [ -d "$HOME/Library/$libdir" ] && cp -R "$HOME/Library/$libdir" "$WORK_DIR/Library"
 done
 
-echo "Creating archive"
-tar -czf "$ARCHIVE" -C "$BACKUP_ROOT" "backup_$TIMESTAMP"
-
-echo "GPG Cypher (AES-256)..."
-security find-generic-password -w -s "backup-gpg" -a "$USER" \
-| gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+echo "Creating encrypted archive (AES-256)..."
+tar -czf - -C "$BACKUP_ROOT" "backup_$TIMESTAMP" \
+| gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
       --symmetric --cipher-algo AES256 \
-      --output "$ENCRYPTED_ARCHIVE" "$ARCHIVE"
-
-echo "Removing uncyphered files..."
-rm -rf "$WORK_DIR"
-rm -f "$ARCHIVE"
+      --output "$PARTIAL_ARCHIVE" 3< <(print -r -- "$PASSPHRASE")
+mv "$PARTIAL_ARCHIVE" "$ENCRYPTED_ARCHIVE"
 
 echo "Cyphered backup created :"
 echo "$ENCRYPTED_ARCHIVE"
