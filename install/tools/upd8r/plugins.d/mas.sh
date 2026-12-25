@@ -21,6 +21,6 @@ if [[ -z "$outdated" ]]; then
 fi
 
 echo "   Updating App Store apps..."
-mas upgrade
+sudo mas update # App Store updates require root
 echo "   Done."
 echo ""

@@ -21,27 +21,31 @@ brewFileName="Brewfile"
 cd "$(dirname "$0")" || exit
 
 echo "${blue}==>${reset} Pulling latest changes from repo..."
-git pull 2>&1
+status=0
+git pull --ff-only 2>&1 || status=1
 
 ## Brew packages update and cleanup
 echo "${yellow}==>${reset} Checking for brew updates..."
-brew update 2>&1
+brew update 2>&1 || status=1
 brew outdated 2>&1
-brew upgrade 2>&1
+## --no-quit: do not kill running apps, including the terminal running this
+brew upgrade --yes --greedy-auto-updates --no-quit 2>&1 || status=1
 brew cleanup -s 2>&1
 echo "${green}==>${reset} Finished brew updates"
 
 ## Creating Dump File and committing to repo
-brew bundle dump --force --file="./${brewFileName}"
+brew bundle dump --force --file="./${brewFileName}" || exit 1
 
 if git diff --quiet "${brewFileName}"; then
   echo "${green}==>${reset} Brewfile unchanged, nothing to commit."
 else
   echo "${blue}==>${reset} Committing and pushing Brewfile changes..."
-  git add "${brewFileName}"
-  git commit -m "chore: update Brewfile [upd8r]"
-  git push
-  echo "${green}==>${reset} Brewfile pushed to remote."
+  if git commit -m "chore: update Brewfile [upd8r]" -- "${brewFileName}" && git push; then
+    echo "${green}==>${reset} Brewfile pushed to remote."
+  else
+    status=1
+  fi
 fi
 
 echo "${green}==>${reset} Finished updating brew packages"
+exit "$status"

@@ -1,7 +1,7 @@
 # Upd8R
 Script Based on Keep Your macOs Stuff Updated (KYMSU)
 
-> Get your Homebrew, Mac App Store, Atom Package Manager (apm), npm, yarn, composer, rustup ... stuff updated.
+> Updates Homebrew packages and apps, Mac App Store, macOS, mise, SDKMAN, Rust, Go tools, Bun, uv, npm and Composer.
 
 ## Requirements
 
@@ -17,12 +17,11 @@ With cleanup after updates
 
 ## Plugins system
 
-All default plugins are placed in `~/.upd8r/plugins.d`, feel free to delete those you don't use, and/or add new ones.
-Don't forget to share them here with a shiny pull request! ✨
+Every executable file in `plugins.d/` runs in alphabetical order. Failures are listed at the end.
 
-## Auto-update
+`upd8r` is linked into `~/.local/bin` by the `bin` stow package (`just stow`).
 
-Upd8R will auto-update itself each time you run `upd8r` command.
+It refuses to run with less than 10 GB free (override with `UPD8R_MIN_FREE_GB`).
 
 ## License
 

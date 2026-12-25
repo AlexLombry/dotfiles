@@ -1,20 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Load nvm from Homebrew opt path, fallback to ~/.nvm
-NVM_BREW_DIR="$(brew --prefix 2>/dev/null)/opt/nvm"
-if [[ -s "${NVM_BREW_DIR}/nvm.sh" ]]; then
-  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
-  # shellcheck source=/dev/null
-  source "${NVM_BREW_DIR}/nvm.sh"
-elif [[ -s "$HOME/.nvm/nvm.sh" ]]; then
-  export NVM_DIR="$HOME/.nvm"
-  # shellcheck source=/dev/null
-  source "$NVM_DIR/nvm.sh"
-fi
-
+# Node is managed by mise: use the npm already in PATH
 if ! command -v npm >/dev/null 2>&1; then
-  echo "📦 -- npm: not found (nvm not loaded or npm not installed)"
+  echo "📦 -- npm: not found"
   echo ""
   exit 0
 fi

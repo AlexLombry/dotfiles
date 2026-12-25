@@ -59,6 +59,7 @@ brew "sbt"
 # System & Network
 brew "dnsmasq"
 brew "htop"
+brew "mole"
 brew "inetutils"
 brew "pv"
 brew "pwgen"
