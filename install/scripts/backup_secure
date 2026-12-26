@@ -8,6 +8,8 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 # Per-machine config (NAS destination, etc.) lives outside this repo so the
 # script can be shared safely. Create ~/.config/backup_secure.env with at least:
 #   BACKUP_DEST="user@host:/path/"
+# If BACKUP_DEST is on a network share, also set its URL so it gets mounted:
+#   BACKUP_MOUNT_URL="smb://user@host/share"
 [ -f "$HOME/.config/backup_secure.env" ] && . "$HOME/.config/backup_secure.env"
 : "${BACKUP_DEST:?BACKUP_DEST must be set (in ~/.config/backup_secure.env or env)}"
 
@@ -92,6 +94,12 @@ mv "$PARTIAL_ARCHIVE" "$ENCRYPTED_ARCHIVE"
 
 echo "Cyphered backup created :"
 echo "$ENCRYPTED_ARCHIVE"
+
+# No-op when already mounted; credentials come from the login keychain
+if [ -n "${BACKUP_MOUNT_URL:-}" ]; then
+  echo "Mounting backup share..."
+  osascript -e "mount volume \"$BACKUP_MOUNT_URL\"" >/dev/null
+fi
 
 rsync -av --progress \
   -e "ssh" \
