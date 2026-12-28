@@ -2,3 +2,4 @@
 python = "3.12"
 node = "22"
 ruby = "3.3"
+amazon-ecr-credential-helper = "0.12.0"
